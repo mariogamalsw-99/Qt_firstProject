@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="/new/prefix1">
+        <file>Minimal Neon M Face Logo.png</file>
+        <file>Neon M-Face Logo Reveal.gif</file>
+        <file>Neon M Logo Reveal Animation.gif</file>
+    </qresource>
+</RCC>
