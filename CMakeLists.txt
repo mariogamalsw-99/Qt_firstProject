@@ -18,8 +18,6 @@ qt_add_executable(apptask1_splashScreen
     main.cpp
 )
 
-qt_add_translations(apptask1_splashScreen TS_FILES task1_splashScreen_en_US.ts
-    task1_splashScreen_ar_EG.ts)
 
 set_target_properties(apptask1_splashScreen PROPERTIES AUTORCC ON)
 
@@ -34,7 +32,12 @@ qt_add_qml_module(apptask1_splashScreen
     Main.qml
     CardItem.qml
 )
-
+qt_add_translations(apptask1_splashScreen
+    TS_FILES
+        qml_en_US.ts
+        qml_ar_EG.ts
+    RESOURCE_PREFIX "/qt/qml/task1_splashScreen/i18n"
+)
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
 # If you are developing for iOS or macOS you should consider setting an
 # explicit, fixed bundle identifier manually though.

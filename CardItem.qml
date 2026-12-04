@@ -67,10 +67,13 @@ Item {
             radius:5
             Text {
                 id:cardDesctextId
-                color:"white"
+                color:"black"
                 style:Text.Outline
                 width:parent.width
-                styleColor:"darkblue"
+                font.bold:true
+                font.italic:true
+                font.weight:20
+                styleColor:"lightblue"
                 // Default text (can be overridden using buttonText)
                 text: "Description"
                 wrapMode:Text.WordWrap

@@ -15,10 +15,11 @@ ApplicationWindow {
     property string animation: splashList[splash_stage]
 
     Timer {
-        interval: 500
+        interval: 1000
         running: true
         repeat: true
         onTriggered: {
+
             if (window.splash_stage == 2) {
                 console.log(`here ${window.splash_stage}`);
                 running = false;
@@ -27,6 +28,7 @@ ApplicationWindow {
             } else {
                 console.log(window.splashList[window.splash_stage]);
                 window.splash_stage++;
+                interval=3000
             }
         }
     }
@@ -76,19 +78,38 @@ ApplicationWindow {
                     property int charCount: 0
                     font.bold:true
                     font.italic:true
-                    font.weight:40
+                    font.weight:200
                     text: fullText.slice(0, charCount)
                     color: "white"
                     font.pixelSize: 32
                     anchors.centerIn: parent
+                    onFullTextChanged: {
+                            if (!typewriterAnim.running) {
+                                typewriterAnim.stop()
+                                charCount = 0
+                                typewriterAnim.to = fullText.length
+                                typewriterAnim.start()
+                            }
+
+                        }
 
                     NumberAnimation on charCount {
+                        id:typewriterAnim
                         from: 0
                         to: myName.fullText.length
-                        duration: 1500
+                        duration: 2000
                         running: mainItem.visible
                         loops: 1
                     }
+                }
+
+            }
+            Button {
+                x:3
+                y:3
+                text: Qt.uiLanguage === "ar_EG" ? "English" : "العربية"
+                onClicked: {
+                    Qt.uiLanguage = (Qt.uiLanguage === "ar_EG") ? "en_US" : "ar_EG"
                 }
             }
             Row {
@@ -98,83 +119,98 @@ ApplicationWindow {
                     width:window.width
                     height:window.height
                     columnSpacing:5
-                    rowSpacing:3
+                    rowSpacing:5
                     columns:window.width / 200
+
+                    // ==================== SPORTS CARS ====================
                     CardItem {
-                        cardTitle: qsTr("Lamborgini")
-                        cardPrice: "9999M"
-                        cardDesc: qsTr("Italian Sport exautec Car 150CC only 1 passenger so bad choice .")
+                        cardTitle: qsTr("Lamborghini Huracán")
+                        cardPrice: "250K"
+                        cardDesc: qsTr("Italian V10 supercar. Aggressive design, incredible sound and a top speed above 320 km/h.")
                         cardImgSrc:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFRtlrlqexdmKr2bSJAYArd-C0NoPrkpzDeU60jzSB1A&s=10"
                     }
+
                     CardItem {
-                        cardTitle: qsTr("Lamborghini Aventador")
-                        cardPrice: "500K"
-                        cardDesc: qsTr("Italian supercar with a powerful V12 engine, aggressive design, and incredible speed.")
-                        cardImgSrc: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800"
+                        cardTitle: qsTr("Porsche 911 GT3 RS")
+                        cardPrice: "250K"
+                        cardDesc: qsTr("German performance icon. Naturally aspirated flat-six engine, track-focused aerodynamics.")
+                        cardImgSrc: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkULpCC-9fMvwIP9z7TbLJHDWvxhxPKXmbAug_YOXbcrYSb4Gt9r-1LLRX&s=10"
                     }
 
                     CardItem {
                         cardTitle: qsTr("Ferrari 488 GTB")
-                        cardPrice: "350K"
-                        cardDesc: qsTr("Italian luxury sports car featuring a twin-turbo V8 engine and outstanding performance.")
-                        cardImgSrc: "https://images.unsplash.com/photo-1592198084033-aade902d1aae?w=800"
+                        cardPrice: "280K"
+                        cardDesc: qsTr("Italian twin-turbo V8 supercar. Combines racing technology with beautiful design.")
+                        cardImgSrc: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSb7EhQf96S-VD3fWb_Al_A_pQicyJkuWmllf2Y7HyCsw&s=10"
+                    }
+
+                    // ==================== LUXURY CARS ====================
+
+
+                    CardItem {
+                        cardTitle: qsTr("Rolls-Royce Phantom")
+                        cardPrice: "500K"
+                        cardDesc: qsTr("British ultra-luxury limousine. Handcrafted interior and an exceptionally smooth ride.")
+                        cardImgSrc: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhC82Z4QuXOxeDRksF6FISn17kjqyoEjs8XXuYOe2iTw&s=10"
                     }
 
                     CardItem {
-                        cardTitle: qsTr("Porsche 911 Carrera")
-                        cardPrice: "180K"
-                        cardDesc: qsTr("German sports car known for its iconic design, excellent handling, and powerful engine.")
-                        cardImgSrc: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800"
-                    }
-
-                    CardItem {
-                        cardTitle: qsTr("Mercedes-Benz AMG GT")
+                        cardTitle: qsTr("Bentley Continental GT")
                         cardPrice: "220K"
-                        cardDesc: qsTr("Luxury German sports car combining elegant styling with impressive driving performance.")
-                        cardImgSrc: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800"
+                        cardDesc: qsTr("British grand tourer. Combines luxurious comfort with impressive performance.")
+                        cardImgSrc: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqLHvSPwyAl4fIz1qKez28WCq4WHycxfTeSCKznXJ6mQ&s"
+                    }
+
+                    // ==================== BUDGET CARS ====================
+
+                    CardItem {
+                        cardTitle: qsTr("Toyota Corolla")
+                        cardPrice: "25K"
+                        cardDesc: qsTr("Reliable Japanese family sedan. Economical, practical and easy to maintain.")
+                        cardImgSrc: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5btUvtqFSADL1EeTKcjKErHODxdw--w_1tvP9WbVXUg&s=10"
+                    }
+
+                    // ==================== CLASSIC & VINTAGE ====================
+
+                    CardItem {
+                        cardTitle: qsTr("Peugeot 504 1988")
+                        cardPrice: "150K"
+                        cardDesc: qsTr("Iconic vintage Peugeot.")
+                        cardImgSrc: "https://thumbs.dreamstime.com/b/peugeot-giza-egypt-january-old-estate-car-city-street-244627591.jpg"
                     }
 
                     CardItem {
-                        cardTitle: qsTr("BMW M4 Competition")
-                        cardPrice: "120K"
-                        cardDesc: qsTr("High-performance German coupe with a powerful twin-turbo engine and sporty interior.")
-                        cardImgSrc: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800"
+                        cardTitle: qsTr("Volkswagen Beetle")
+                        cardPrice: "15K"
+                        cardDesc: qsTr("An iconic vintage German car. Famous rounded design and a legendary automotive history.")
+                        cardImgSrc: "https://uploads.vw-mms.de/system/production/images/vwn/012/208/images/e413288922c14ecd78864424aa5f12ed969da62b/DB2007AU00446_web_1600.jpg?1649148574"
+                    }
+
+                    // ==================== FICTIONAL / CARTOON ====================
+                    CardItem {
+                        cardTitle: qsTr("Mario Kart 8 Deluxe")
+                        cardPrice: "999K"
+                        cardDesc: qsTr("Mario's iconic racing kart! Turbo boosts, crazy tracks, banana peels and shells. The ultimate kart racing experience!")
+                        cardImgSrc: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOaixoBCbo9JWRLY43imf0-42Wd3HVaMOXkY62gqZBelVTfdjySLDFVmwz&s=10"
                     }
 
                     CardItem {
-                        cardTitle: qsTr("Audi R8 V10")
-                        cardPrice: "250K"
-                        cardDesc: qsTr("German supercar powered by a naturally aspirated V10 engine with stunning acceleration.")
-                        cardImgSrc: "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=800"
+                        cardTitle: qsTr("Batmobile")
+                        cardPrice: "999K"
+                        cardDesc: qsTr("Batman's fictional high-tech vehicle. Designed for crime fighting with futuristic gadgets.")
+                        cardImgSrc: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUctE2drgE_HfwVaY0NL6KI-Z4Ucy7F8MrjUhfFJVdFfFFLo80X-hgN6f5&s=10"
                     }
 
-                    CardItem {
-                        cardTitle: qsTr("Nissan GT-R")
-                        cardPrice: "110K"
-                        cardDesc: qsTr("Japanese performance car famous for its advanced all-wheel drive and powerful twin-turbo V6.")
-                        cardImgSrc: "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=800"
-                    }
+                    // ==================== FORMULA 1 ====================
 
                     CardItem {
-                        cardTitle: qsTr("Ford Mustang GT")
-                        cardPrice: "75K"
-                        cardDesc: qsTr("American muscle car featuring a powerful V8 engine and an iconic sporty appearance.")
-                        cardImgSrc: "https://images.unsplash.com/photo-1584345604476-8ec5e12e42dd?w=800"
+                        cardTitle: qsTr("Red Bull RB19")
+                        cardPrice: "20M"
+                        cardDesc: qsTr("Formula 1 championship-winning machine from 2023. Developed by Red Bull Racing.")
+                        cardImgSrc: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_VXqLTWZJXiEmyi4ZI3MvSaLwB9_eRh9Ra_9lZWNTFskrHdtAY-hFD9I&s=10"
                     }
 
-                    CardItem {
-                        cardTitle: qsTr("Chevrolet Corvette C8")
-                        cardPrice: "100K"
-                        cardDesc: qsTr("American mid-engine sports car offering exceptional performance and modern styling.")
-                        cardImgSrc: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800"
-                    }
 
-                    CardItem {
-                        cardTitle: qsTr("Toyota Supra")
-                        cardPrice: "65K"
-                        cardDesc: qsTr("Japanese sports coupe with a turbocharged engine, rear-wheel drive, and legendary heritage.")
-                        cardImgSrc: "https://images.unsplash.com/photo-1621993202323-f438eec934ff?w=800"
-                    }
                 }
             }
         }
