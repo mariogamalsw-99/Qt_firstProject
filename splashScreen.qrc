@@ -4,4 +4,7 @@
         <file>Neon M-Face Logo Reveal.gif</file>
         <file>Neon M Logo Reveal Animation.gif</file>
     </qresource>
+    <qresource prefix="/">
+        <file>CardItem.qml</file>
+    </qresource>
 </RCC>

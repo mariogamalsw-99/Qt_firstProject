@@ -5,6 +5,7 @@ project(task1_splashScreen VERSION 0.1 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(Qt6 REQUIRED COMPONENTS Quick)
+find_package(Qt6 REQUIRED COMPONENTS LinguistTools)
 
 qt_standard_project_setup(REQUIRES 6.10)
 
@@ -17,6 +18,9 @@ qt_add_executable(apptask1_splashScreen
     main.cpp
 )
 
+qt_add_translations(apptask1_splashScreen TS_FILES task1_splashScreen_en_US.ts
+    task1_splashScreen_ar_EG.ts)
+
 set_target_properties(apptask1_splashScreen PROPERTIES AUTORCC ON)
 
 target_sources(apptask1_splashScreen
@@ -28,6 +32,7 @@ qt_add_qml_module(apptask1_splashScreen
     URI task1_splashScreen
     QML_FILES
     Main.qml
+    CardItem.qml
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
